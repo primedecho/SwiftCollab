@@ -4,6 +4,7 @@ using SwiftCollab.App.Benchmarks;
 var measureBaseline = args.Contains("--measure-baseline", StringComparer.OrdinalIgnoreCase);
 var compareBinaryTree = args.Contains("--compare-binary-tree", StringComparer.OrdinalIgnoreCase);
 var comparePriorityQueue = args.Contains("--compare-priority-queue", StringComparer.OrdinalIgnoreCase);
+var compareSorting = args.Contains("--compare-sorting", StringComparer.OrdinalIgnoreCase);
 var demo = args.Length == 0 || args.Contains("--demo", StringComparer.OrdinalIgnoreCase);
 
 if (demo)
@@ -38,11 +39,22 @@ if (comparePriorityQueue)
     PriorityQueueComparisonRunner.WriteReport(Console.Out, results, options);
 }
 
-if (!demo && !measureBaseline && !compareBinaryTree && !comparePriorityQueue)
+if (compareSorting)
+{
+    var options = new BenchmarkOptions
+    {
+        WarmupRuns = 8
+    };
+    var results = SortingComparisonRunner.Run(options);
+    SortingComparisonRunner.WriteReport(Console.Out, results, options);
+}
+
+if (!demo && !measureBaseline && !compareBinaryTree && !comparePriorityQueue && !compareSorting)
 {
     Console.WriteLine("SwiftCollab");
     Console.WriteLine("Use --demo to run the baseline demonstrations.");
     Console.WriteLine("Use --measure-baseline to run the reproducible Stopwatch benchmarks.");
     Console.WriteLine("Use --compare-binary-tree to compare the original BST with the AVL tree.");
     Console.WriteLine("Use --compare-priority-queue to compare the original list queue with the binary min-heap.");
+    Console.WriteLine("Use --compare-sorting to compare bubble sort with sequential and parallel merge sort.");
 }

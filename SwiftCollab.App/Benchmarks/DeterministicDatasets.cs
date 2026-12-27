@@ -30,6 +30,21 @@ public static class DeterministicDatasets
         return values;
     }
 
+    public static int[] CreateIntegersWithDuplicatesAndNegatives(int count, int seed = DefaultSeed)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+
+        var random = new Random(seed);
+        var values = new int[count];
+
+        for (var index = 0; index < count; index++)
+        {
+            values[index] = random.Next(-count, count + 1);
+        }
+
+        return values;
+    }
+
     public static int[] CreateShuffledIntegers(int count, int seed = DefaultSeed)
     {
         var values = CreateSortedIntegers(count);
