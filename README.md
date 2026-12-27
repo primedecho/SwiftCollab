@@ -27,7 +27,9 @@ SwiftCollab/
 ├── SwiftCollab.App/                 C# console application
 │   ├── Baseline/                    Original educational implementations
 │   ├── Optimization/                AVL tree, min-heap, merge sort and resilient executor
-│   └── Benchmarks/                  Stopwatch runner and deterministic datasets
+│   ├── Benchmarks/                  Stopwatch runner and deterministic datasets
+│   ├── ConsoleMenu.cs               Interactive demonstrations and performance reporting
+│   └── Program.cs                   Console entry point
 ├── SwiftCollab.Tests/               NUnit test project
 ├── docs/
 │   ├── 01-Baseline.md
@@ -63,6 +65,23 @@ dotnet build SwiftCollab.sln
 ```
 
 ## Run the application
+
+```powershell
+dotnet run --project SwiftCollab.App
+```
+
+With no arguments the application opens an interactive menu:
+
+1. Demonstrate the optimized AVL tree
+2. Demonstrate the optimized priority queue
+3. Demonstrate the sorting algorithms
+4. Demonstrate resilient task execution
+5. Run performance comparisons
+6. Exit
+
+Invalid input is rejected and the menu is shown again. Option 5 runs the same comparison runners used by the command-line flags and prints the measured results.
+
+The baseline demonstrations remain available with:
 
 ```powershell
 dotnet run --project SwiftCollab.App -- --demo
@@ -126,4 +145,4 @@ dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-task-exe
 dotnet test SwiftCollab.sln
 ```
 
-The NUnit suite verifies the original baselines, the AVL tree, the heap priority queue, the merge-sort implementations, the resilient task executor, deterministic datasets, and reduced benchmark runs.
+The NUnit suite verifies the original baselines, the AVL tree, the heap priority queue, the merge-sort implementations, the resilient task executor, deterministic datasets, reduced benchmark runs, and every interactive menu option.

@@ -1,4 +1,5 @@
-﻿using SwiftCollab.App.Baseline;
+﻿using SwiftCollab.App;
+using SwiftCollab.App.Baseline;
 using SwiftCollab.App.Benchmarks;
 
 var measureBaseline = args.Contains("--measure-baseline", StringComparer.OrdinalIgnoreCase);
@@ -6,7 +7,14 @@ var compareBinaryTree = args.Contains("--compare-binary-tree", StringComparer.Or
 var comparePriorityQueue = args.Contains("--compare-priority-queue", StringComparer.OrdinalIgnoreCase);
 var compareSorting = args.Contains("--compare-sorting", StringComparer.OrdinalIgnoreCase);
 var compareTaskExecution = args.Contains("--compare-task-execution", StringComparer.OrdinalIgnoreCase);
-var demo = args.Length == 0 || args.Contains("--demo", StringComparer.OrdinalIgnoreCase);
+var demo = args.Contains("--demo", StringComparer.OrdinalIgnoreCase);
+var menu = args.Length == 0 || args.Contains("--menu", StringComparer.OrdinalIgnoreCase);
+
+if (menu && !measureBaseline && !compareBinaryTree && !comparePriorityQueue && !compareSorting && !compareTaskExecution && !demo)
+{
+    new ConsoleMenu(Console.In, Console.Out).Run();
+    return;
+}
 
 if (demo)
 {
@@ -60,9 +68,10 @@ if (compareTaskExecution)
     TaskExecutionComparisonRunner.WriteReport(Console.Out, results, options);
 }
 
-if (!demo && !measureBaseline && !compareBinaryTree && !comparePriorityQueue && !compareSorting && !compareTaskExecution)
+if (!menu && !demo && !measureBaseline && !compareBinaryTree && !comparePriorityQueue && !compareSorting && !compareTaskExecution)
 {
     Console.WriteLine("SwiftCollab");
+    Console.WriteLine("Run the application with no arguments to open the interactive menu.");
     Console.WriteLine("Use --demo to run the baseline demonstrations.");
     Console.WriteLine("Use --measure-baseline to run the reproducible Stopwatch benchmarks.");
     Console.WriteLine("Use --compare-binary-tree to compare the original BST with the AVL tree.");
