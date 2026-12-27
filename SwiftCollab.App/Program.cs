@@ -2,6 +2,7 @@
 using SwiftCollab.App.Benchmarks;
 
 var measureBaseline = args.Contains("--measure-baseline", StringComparer.OrdinalIgnoreCase);
+var compareBinaryTree = args.Contains("--compare-binary-tree", StringComparer.OrdinalIgnoreCase);
 var demo = args.Length == 0 || args.Contains("--demo", StringComparer.OrdinalIgnoreCase);
 
 if (demo)
@@ -16,9 +17,20 @@ if (measureBaseline)
     BaselineBenchmarkRunner.WriteReport(Console.Out, results, options);
 }
 
-if (!demo && !measureBaseline)
+if (compareBinaryTree)
+{
+    var options = new BenchmarkOptions
+    {
+        WarmupRuns = 20
+    };
+    var results = BinaryTreeComparisonRunner.Run(options);
+    BinaryTreeComparisonRunner.WriteReport(Console.Out, results, options);
+}
+
+if (!demo && !measureBaseline && !compareBinaryTree)
 {
     Console.WriteLine("SwiftCollab");
     Console.WriteLine("Use --demo to run the baseline demonstrations.");
     Console.WriteLine("Use --measure-baseline to run the reproducible Stopwatch benchmarks.");
+    Console.WriteLine("Use --compare-binary-tree to compare the original BST with the AVL tree.");
 }
