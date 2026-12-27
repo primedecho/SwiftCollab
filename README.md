@@ -9,13 +9,13 @@ SwiftCollab is a .NET 10 console project for data structures and algorithms. The
 - Bubble sort
 - A sequential `TaskExecutor` with no per-task exception handling
 
-Activity 1 replaces the unbalanced tree with a self-balancing AVL tree. Later stages will optimize the remaining baselines.
+Activity 1 replaces the unbalanced tree with a self-balancing AVL tree. Activity 2 replaces the list-based priority queue with a thread-safe binary min-heap. Later stages will optimize the remaining baselines.
 
 Public repository: [https://github.com/primedecho/SwiftCollab](https://github.com/primedecho/SwiftCollab)
 
-Algorithm notes: [`docs/01-Baseline.md`](docs/01-Baseline.md), [`docs/02-Binary-Tree.md`](docs/02-Binary-Tree.md)
+Algorithm notes: [`docs/01-Baseline.md`](docs/01-Baseline.md), [`docs/02-Binary-Tree.md`](docs/02-Binary-Tree.md), [`docs/03-Task-Scheduling.md`](docs/03-Task-Scheduling.md)
 
-Measured results: [`benchmarks/01-Baseline.md`](benchmarks/01-Baseline.md), [`benchmarks/01-Binary-Tree.md`](benchmarks/01-Binary-Tree.md)
+Measured results: [`benchmarks/01-Baseline.md`](benchmarks/01-Baseline.md), [`benchmarks/01-Binary-Tree.md`](benchmarks/01-Binary-Tree.md), [`benchmarks/02-Priority-Queue.md`](benchmarks/02-Priority-Queue.md)
 
 ## Application architecture
 
@@ -24,15 +24,17 @@ SwiftCollab/
 ├── SwiftCollab.sln
 ├── SwiftCollab.App/                 C# console application
 │   ├── Baseline/                    Original educational implementations
-│   ├── Optimization/                Self-balancing AVL tree
+│   ├── Optimization/                AVL tree and binary min-heap
 │   └── Benchmarks/                  Stopwatch runner and deterministic datasets
 ├── SwiftCollab.Tests/               NUnit test project
 ├── docs/
 │   ├── 01-Baseline.md
-│   └── 02-Binary-Tree.md
+│   ├── 02-Binary-Tree.md
+│   └── 03-Task-Scheduling.md
 ├── benchmarks/
 │   ├── 01-Baseline.md
-│   └── 01-Binary-Tree.md
+│   ├── 01-Binary-Tree.md
+│   └── 02-Priority-Queue.md
 ├── submission/                      Submission artifacts
 ├── baseline/                        Preserved original source copies
 ├── global.json
@@ -75,10 +77,18 @@ dotnet run --project SwiftCollab.App -c Release -- --compare-binary-tree
 
 The comparison uses the same shuffled, sorted, and reverse-sorted datasets for both trees and records insertion time, search time, and height. It discards 20 warm-up runs before the 10 measured runs.
 
+## Compare the original and heap priority queues
+
+```powershell
+dotnet run --project SwiftCollab.App -c Release -- --compare-priority-queue
+```
+
+The comparison uses the same API request datasets for both queues and records enqueue time, dequeue time, and total processing time.
+
 ## Run tests
 
 ```powershell
 dotnet test SwiftCollab.sln
 ```
 
-The NUnit suite verifies the original baselines, the AVL tree, including the four rotation cases and AVL invariants, deterministic datasets, and reduced benchmark runs.
+The NUnit suite verifies the original baselines, the AVL tree, the heap priority queue, deterministic datasets, and reduced benchmark runs.
