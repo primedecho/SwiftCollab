@@ -1,0 +1,57 @@
+SwiftCollab LLM contribution reflection
+
+LLM assistance was used as a coding and review partner for SwiftCollab. The assignment requirements remained the controlling constraints. A suggestion was kept only when it matched the required algorithm, compiled, passed tests, and agreed with measured results.
+
+The tool contributions were practical: drafting implementations, generating tests, running builds and the NUnit suite, executing Release benchmarks, and writing documentation from those results.
+
+1. Binary tree balancing, search and rotations
+
+Useful suggestions included implementing an AVL tree instead of only rewriting search, caching node height, coding all four rotation cases, using iterative search, ignoring duplicates to match the baseline, and testing invariants.
+
+Corrections were needed for measurement warm-up. Early tree timings were still JIT-warming, so the comparison discarded 20 warm-up runs. Height wording also needed care: AVL height is logarithmic as a tree property, while Height() is O(1) because the root caches the value.
+
+Unnecessary suggestions included delete operations, parent pointers, a generic tree, or replacing the structure with a library collection that would hide the required rotations.
+
+The development decision was to keep UnbalancedBinarySearchTree as the baseline and implement AvlTree and AvlTreeNode directly.
+
+2. Priority queue optimization, batch processing and thread safety
+
+Useful suggestions included an explicit binary min-heap, sequence numbers for equal-priority arrival order, EnqueueRange with bottom-up heapify, one lock around public operations, and TryDequeue for concurrent consumers.
+
+Corrections were needed for warning CS8603 on Dequeue, for dequeue benchmarks that originally included fill time, and for the batch-enqueue bound. Adding k items to a queue that already holds n items is O(n + k), not O(k) alone.
+
+Unnecessary suggestions included wrapping PriorityQueue<TElement, TPriority> and adding finer-grained concurrent locking. The assignment required the heap algorithm itself, and one lock was sufficient.
+
+The development decision was to keep ListBasedPriorityQueue unchanged and implement HeapPriorityQueue with an internal heap entry.
+
+3. Sorting algorithm replacement and parallel sorting
+
+Useful suggestions included replacing bubble sort with merge sort, reusing one temporary buffer, keeping the merge stable, adding bounded parallel merge sort, and comparing all three algorithms on the same cloned datasets.
+
+Corrections were needed when a 1,000-value sequential merge-sort run produced a one-run outlier. The median was kept, and the outlier was reported. Parallel merge sort also needed an honest reading: at 500 values it was slightly slower than sequential merge sort.
+
+Unnecessary suggestions included parallelizing every tiny merge and replacing the educational implementation with Array.Sort.
+
+The development decision was to keep bubble sort as the baseline, use sequential merge sort as the main replacement, and offer parallel merge sort as a bounded optional path.
+
+4. Debugging, exception handling, logging and retries
+
+Useful suggestions included identifying the original abort-on-failure defects, validating task names, isolating each task, continuing after failure, retrying only transient errors, injecting ITaskRunner, and using structured logging with NullLogger during benchmarks.
+
+Corrections were needed to keep execution sequential, to avoid retrying permanent or unexpected failures, and to handle MaxRetries = 0 and a negative retry limit explicitly.
+
+Unnecessary suggestions included a background worker, a persistent job store, or changing the original TaskExecutor baseline.
+
+The development decision was to leave TaskExecutor as the failing baseline and add ResilientTaskExecutor as the corrected implementation.
+
+5. Performance measurement and verification
+
+Useful suggestions included deterministic datasets, a fixed seed, discarded warm-up runs, medians, same-input comparisons, and reporting metrics that did not improve.
+
+Corrections were needed during final testing. Some earlier consolidated figures no longer matched a fresh Release run, including a 5,000-value sequential merge-sort median of 0.439 ms. The reports were updated from the new measurements. The median definition was also corrected: with 10 runs, the reported median is the average of the two central ordered values.
+
+Unnecessary suggestions included invented target timings and extra benchmarking libraries. Only measured Stopwatch results were recorded.
+
+Lessons learned
+
+LLM output was most useful when it produced a concrete implementation that could be compiled, tested, and measured. It was least useful when it suggested a library shortcut, extra architecture, or an unverified performance claim. The reliable workflow was to implement the required algorithm, test edge cases, measure both versions, and correct any suggestion that disagreed with the code or the recorded results.
