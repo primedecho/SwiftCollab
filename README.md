@@ -17,6 +17,8 @@ Algorithm notes: [`docs/01-Baseline.md`](docs/01-Baseline.md), [`docs/02-Binary-
 
 Measured results: [`benchmarks/01-Baseline.md`](benchmarks/01-Baseline.md), [`benchmarks/01-Binary-Tree.md`](benchmarks/01-Binary-Tree.md), [`benchmarks/02-Priority-Queue.md`](benchmarks/02-Priority-Queue.md), [`benchmarks/03-Sorting.md`](benchmarks/03-Sorting.md), [`benchmarks/04-Task-Execution.md`](benchmarks/04-Task-Execution.md)
 
+Consolidated performance report: [`docs/Performance-Report.md`](docs/Performance-Report.md)
+
 ## Application architecture
 
 ```text
@@ -32,7 +34,8 @@ SwiftCollab/
 │   ├── 02-Binary-Tree.md
 │   ├── 03-Task-Scheduling.md
 │   ├── 04-Sorting-Optimization.md
-│   └── 05-Task-Execution-Debugging.md
+│   ├── 05-Task-Execution-Debugging.md
+│   └── Performance-Report.md
 ├── benchmarks/
 │   ├── 01-Baseline.md
 │   ├── 01-Binary-Tree.md
@@ -104,6 +107,18 @@ dotnet run --project SwiftCollab.App -c Release -- --compare-task-execution
 ```
 
 The comparison runs the same successful and mixed task lists through both executors and records completed tasks, failed tasks, retries, and execution time.
+
+## Consolidated performance report
+
+```powershell
+dotnet build SwiftCollab.sln -c Release
+dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-binary-tree
+dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-priority-queue
+dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-sorting
+dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-task-execution
+```
+
+[`docs/Performance-Report.md`](docs/Performance-Report.md) consolidates the four activities, including theoretical complexity, measured Release timings, and the metrics that did not improve.
 
 ## Run tests
 

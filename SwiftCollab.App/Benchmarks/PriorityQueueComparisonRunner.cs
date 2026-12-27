@@ -39,6 +39,7 @@ public static class PriorityQueueComparisonRunner
             WriteTiming(output, "Heap dequeue", result.OptimizedDequeue);
             WriteTiming(output, "Baseline total", result.BaselineTotal);
             WriteTiming(output, "Heap total", result.OptimizedTotal);
+            WriteTiming(output, "Heap batch enqueue", result.OptimizedBatchEnqueue);
             output.WriteLine();
         }
     }
@@ -80,6 +81,11 @@ public static class PriorityQueueComparisonRunner
                 "Heap total",
                 datasetName,
                 () => DrainHeap(BuildHeap(requests)),
+                options),
+            OptimizedBatchEnqueue = StopwatchBenchmark.Measure(
+                "Heap batch enqueue",
+                datasetName,
+                () => BuildHeapBatch(requests),
                 options)
         };
     }
@@ -106,6 +112,19 @@ public static class PriorityQueueComparisonRunner
         if (!queue.SatisfiesHeapInvariants())
         {
             throw new InvalidOperationException("Heap invariants failed after enqueue.");
+        }
+
+        return queue;
+    }
+
+    private static HeapPriorityQueue BuildHeapBatch(ApiRequest[] requests)
+    {
+        var queue = new HeapPriorityQueue();
+        queue.EnqueueRange(requests);
+
+        if (!queue.SatisfiesHeapInvariants())
+        {
+            throw new InvalidOperationException("Heap invariants failed after batch enqueue.");
         }
 
         return queue;

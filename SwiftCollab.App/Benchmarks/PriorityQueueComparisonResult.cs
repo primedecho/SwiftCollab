@@ -17,4 +17,6 @@ public sealed class PriorityQueueComparisonResult
     public required BenchmarkResult BaselineTotal { get; init; }
 
     public required BenchmarkResult OptimizedTotal { get; init; }
+
+    public required BenchmarkResult OptimizedBatchEnqueue { get; init; }
 }

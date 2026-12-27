@@ -53,5 +53,6 @@ public class PriorityQueueComparisonTests
         Assert.That(results.All(result => result.BaselineEnqueue.RunTimesMilliseconds.Count == 2), Is.True);
         Assert.That(results.All(result => result.OptimizedDequeue.MedianMilliseconds >= 0), Is.True);
         Assert.That(results.All(result => result.OptimizedTotal.MedianMilliseconds >= 0), Is.True);
+        Assert.That(results.All(result => result.OptimizedBatchEnqueue.MedianMilliseconds >= 0), Is.True);
     }
 }
