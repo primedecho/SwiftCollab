@@ -126,6 +126,53 @@ public class ResilientTaskExecutorTests
     }
 
     [Test]
+    public void ExecuteAll_ZeroRetries_DoesNotRetryTransientFailure()
+    {
+        var executor = new ResilientTaskExecutor(
+            new DefaultTaskRunner(),
+            NullLogger<ResilientTaskExecutor>.Instance,
+            new TaskExecutionOptions { MaxRetries = 0 });
+        executor.Add("Transient-sync");
+        executor.Add("PublishDigest");
+
+        var report = executor.ExecuteAll();
+
+        Assert.That(report.FailedTasks, Is.EqualTo(new[] { "Transient-sync" }));
+        Assert.That(report.SucceededTasks, Is.EqualTo(new[] { "PublishDigest" }));
+        Assert.That(report.RetryCount, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void DefaultTaskRunner_RetriesTransientFailureAndContinuesAfterCrash()
+    {
+        var executor = new ResilientTaskExecutor(
+            new DefaultTaskRunner(),
+            NullLogger<ResilientTaskExecutor>.Instance,
+            new TaskExecutionOptions { MaxRetries = 3 });
+        executor.TryAdd(null);
+        executor.Add("LoadWorkspace");
+        executor.Add("Transient-sync");
+        executor.Add("Fail-publish");
+        executor.Add("Crash-notify");
+        executor.Add("PublishDigest");
+
+        var report = executor.ExecuteAll();
+
+        Assert.That(report.SucceededTasks, Is.EqualTo(new[] { "LoadWorkspace", "Transient-sync", "PublishDigest" }));
+        Assert.That(report.FailedTasks, Is.EqualTo(new[] { "Fail-publish", "Crash-notify" }));
+        Assert.That(report.RejectedCount, Is.EqualTo(1));
+        Assert.That(report.RetryCount, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void Constructor_RejectsNegativeRetryLimit()
+    {
+        Assert.That(
+            () => new ResilientTaskExecutor(options: new TaskExecutionOptions { MaxRetries = -1 }),
+            Throws.TypeOf<ArgumentOutOfRangeException>());
+    }
+
+    [Test]
     public void ExecuteAll_EmptyQueue_ReturnsZeroedReport()
     {
         var executor = CreateExecutor(new ScriptedTaskRunner());

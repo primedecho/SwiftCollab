@@ -23,7 +23,7 @@ Design notes are in [`docs/03-Task-Scheduling.md`](../docs/03-Task-Scheduling.md
 | Request priorities | Integers `1..10` |
 | Heap synchronization | Enabled. Every public heap operation takes the queue lock. |
 
-Enqueue measurements insert every request into an empty queue. Dequeue measurements fill a queue before timing, then drain it. Total measurements enqueue every request and then dequeue every request.
+Enqueue measurements insert every request into an empty queue. Dequeue measurements fill a queue before timing, then drain it. Total measurements enqueue every request and then dequeue every request. The median of 10 runs is the average of the two central ordered values.
 
 The 1,500-request dataset matches the earlier baseline size. The 6,000-request dataset is the same generator with four times as many requests, so the quadratic baseline cost is easier to see.
 
@@ -42,133 +42,155 @@ The 1,500-request dataset matches the earlier baseline size. The 6,000-request d
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 15.448 |
-| 2 | 15.165 |
-| 3 | 15.021 |
-| 4 | 15.208 |
-| 5 | 14.992 |
-| 6 | 15.243 |
-| 7 | 15.100 |
-| 8 | 15.046 |
-| 9 | 14.991 |
-| 10 | 15.225 |
+| 1 | 14.486 |
+| 2 | 14.409 |
+| 3 | 14.366 |
+| 4 | 14.328 |
+| 5 | 14.336 |
+| 6 | 14.741 |
+| 7 | 14.482 |
+| 8 | 14.249 |
+| 9 | 14.451 |
+| 10 | 14.309 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 14.991 |
-| Maximum | 15.448 |
-| Average | 15.144 |
-| Median | 15.132 |
+| Minimum | 14.249 |
+| Maximum | 14.741 |
+| Average | 14.416 |
+| Median | 14.388 |
 
 ### Heap enqueue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.139 |
-| 2 | 0.157 |
-| 3 | 0.125 |
-| 4 | 0.125 |
-| 5 | 0.124 |
-| 6 | 0.129 |
-| 7 | 0.123 |
-| 8 | 0.124 |
-| 9 | 0.119 |
-| 10 | 0.117 |
+| 1 | 0.137 |
+| 2 | 0.144 |
+| 3 | 0.134 |
+| 4 | 0.132 |
+| 5 | 0.142 |
+| 6 | 0.132 |
+| 7 | 0.132 |
+| 8 | 0.128 |
+| 9 | 0.123 |
+| 10 | 0.122 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.117 |
-| Maximum | 0.157 |
-| Average | 0.128 |
-| Median | 0.124 |
+| Minimum | 0.122 |
+| Maximum | 0.144 |
+| Average | 0.133 |
+| Median | 0.132 |
 
 ### Baseline dequeue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.114 |
-| 2 | 0.117 |
-| 3 | 0.114 |
-| 4 | 0.113 |
-| 5 | 0.117 |
-| 6 | 0.141 |
-| 7 | 0.118 |
+| 1 | 0.115 |
+| 2 | 0.119 |
+| 3 | 0.112 |
+| 4 | 0.115 |
+| 5 | 0.114 |
+| 6 | 0.112 |
+| 7 | 0.117 |
 | 8 | 0.117 |
-| 9 | 0.119 |
+| 9 | 0.113 |
 | 10 | 0.111 |
 
 | Statistic | Time (ms) |
 | --- | --- |
 | Minimum | 0.111 |
-| Maximum | 0.141 |
-| Average | 0.118 |
-| Median | 0.117 |
+| Maximum | 0.119 |
+| Average | 0.115 |
+| Median | 0.114 |
 
 ### Heap dequeue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.511 |
-| 2 | 0.588 |
-| 3 | 0.515 |
-| 4 | 0.519 |
-| 5 | 0.515 |
-| 6 | 0.512 |
-| 7 | 0.514 |
-| 8 | 0.511 |
-| 9 | 0.526 |
-| 10 | 0.506 |
+| 1 | 0.549 |
+| 2 | 0.538 |
+| 3 | 0.538 |
+| 4 | 0.535 |
+| 5 | 0.540 |
+| 6 | 0.533 |
+| 7 | 0.542 |
+| 8 | 0.600 |
+| 9 | 0.530 |
+| 10 | 0.531 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.506 |
-| Maximum | 0.588 |
-| Average | 0.522 |
-| Median | 0.515 |
+| Minimum | 0.530 |
+| Maximum | 0.600 |
+| Average | 0.544 |
+| Median | 0.538 |
 
 ### Baseline total
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 15.256 |
-| 2 | 15.758 |
-| 3 | 15.199 |
-| 4 | 15.193 |
-| 5 | 15.124 |
-| 6 | 15.228 |
-| 7 | 15.136 |
-| 8 | 15.259 |
-| 9 | 15.336 |
-| 10 | 15.178 |
+| 1 | 14.493 |
+| 2 | 15.431 |
+| 3 | 15.049 |
+| 4 | 14.515 |
+| 5 | 14.913 |
+| 6 | 14.885 |
+| 7 | 14.926 |
+| 8 | 15.166 |
+| 9 | 14.717 |
+| 10 | 14.774 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 15.124 |
-| Maximum | 15.758 |
-| Average | 15.267 |
-| Median | 15.213 |
+| Minimum | 14.493 |
+| Maximum | 15.431 |
+| Average | 14.887 |
+| Median | 14.899 |
 
 ### Heap total
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.800 |
-| 2 | 0.794 |
-| 3 | 0.792 |
-| 4 | 0.797 |
-| 5 | 0.892 |
-| 6 | 0.796 |
-| 7 | 0.801 |
-| 8 | 0.794 |
-| 9 | 0.789 |
-| 10 | 0.777 |
+| 1 | 0.813 |
+| 2 | 0.806 |
+| 3 | 0.963 |
+| 4 | 0.901 |
+| 5 | 0.818 |
+| 6 | 0.805 |
+| 7 | 0.814 |
+| 8 | 0.952 |
+| 9 | 0.807 |
+| 10 | 0.807 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.777 |
-| Maximum | 0.892 |
-| Average | 0.803 |
-| Median | 0.795 |
+| Minimum | 0.805 |
+| Maximum | 0.963 |
+| Average | 0.849 |
+| Median | 0.813 |
+
+### Heap batch enqueue
+
+| Run | Time (ms) |
+| --- | --- |
+| 1 | 0.088 |
+| 2 | 0.089 |
+| 3 | 0.085 |
+| 4 | 0.080 |
+| 5 | 0.081 |
+| 6 | 0.082 |
+| 7 | 0.083 |
+| 8 | 0.089 |
+| 9 | 0.108 |
+| 10 | 0.085 |
+
+| Statistic | Time (ms) |
+| --- | --- |
+| Minimum | 0.080 |
+| Maximum | 0.108 |
+| Average | 0.087 |
+| Median | 0.085 |
 
 On 1,500 requests, heap enqueue and total processing are much faster than the baseline. Heap dequeue is slower than baseline dequeue on this size. `List.RemoveAt(0)` is a tight shift of a small list, while each heap dequeue pays for sift-down, the priority/sequence comparison, and the lock. The enqueue savings dominate the full scheduling workload.
 
@@ -178,145 +200,169 @@ On 1,500 requests, heap enqueue and total processing are much faster than the ba
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 275.798 |
-| 2 | 274.079 |
-| 3 | 274.421 |
-| 4 | 274.077 |
-| 5 | 273.602 |
-| 6 | 274.880 |
-| 7 | 273.553 |
-| 8 | 273.841 |
-| 9 | 274.741 |
-| 10 | 275.477 |
+| 1 | 271.510 |
+| 2 | 270.626 |
+| 3 | 271.123 |
+| 4 | 270.621 |
+| 5 | 270.163 |
+| 6 | 272.621 |
+| 7 | 273.741 |
+| 8 | 272.903 |
+| 9 | 268.137 |
+| 10 | 271.275 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 273.553 |
-| Maximum | 275.798 |
-| Average | 274.447 |
-| Median | 274.250 |
+| Minimum | 268.137 |
+| Maximum | 273.741 |
+| Average | 271.272 |
+| Median | 271.199 |
 
 ### Heap enqueue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.180 |
-| 2 | 0.166 |
-| 3 | 0.160 |
-| 4 | 0.160 |
-| 5 | 0.169 |
-| 6 | 0.162 |
+| 1 | 0.172 |
+| 2 | 0.163 |
+| 3 | 0.155 |
+| 4 | 0.271 |
+| 5 | 0.164 |
+| 6 | 0.159 |
 | 7 | 0.163 |
-| 8 | 0.230 |
-| 9 | 0.194 |
-| 10 | 0.172 |
+| 8 | 0.157 |
+| 9 | 0.160 |
+| 10 | 0.162 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.160 |
-| Maximum | 0.230 |
-| Average | 0.176 |
-| Median | 0.168 |
+| Minimum | 0.155 |
+| Maximum | 0.271 |
+| Average | 0.173 |
+| Median | 0.163 |
 
 ### Baseline dequeue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 1.540 |
-| 2 | 1.499 |
-| 3 | 1.503 |
-| 4 | 1.436 |
-| 5 | 1.654 |
-| 6 | 1.653 |
-| 7 | 1.651 |
-| 8 | 1.693 |
-| 9 | 1.478 |
-| 10 | 1.588 |
+| 1 | 1.466 |
+| 2 | 1.450 |
+| 3 | 1.513 |
+| 4 | 1.526 |
+| 5 | 1.573 |
+| 6 | 1.531 |
+| 7 | 1.514 |
+| 8 | 1.502 |
+| 9 | 1.509 |
+| 10 | 1.505 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 1.436 |
-| Maximum | 1.693 |
-| Average | 1.570 |
-| Median | 1.564 |
+| Minimum | 1.450 |
+| Maximum | 1.573 |
+| Average | 1.509 |
+| Median | 1.511 |
 
 ### Heap dequeue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.732 |
-| 2 | 0.752 |
-| 3 | 0.739 |
-| 4 | 0.737 |
-| 5 | 0.731 |
-| 6 | 0.731 |
+| 1 | 0.865 |
+| 2 | 0.784 |
+| 3 | 0.758 |
+| 4 | 0.764 |
+| 5 | 0.781 |
+| 6 | 0.856 |
 | 7 | 0.756 |
-| 8 | 0.734 |
-| 9 | 0.730 |
-| 10 | 0.732 |
+| 8 | 0.790 |
+| 9 | 0.779 |
+| 10 | 0.819 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.730 |
-| Maximum | 0.756 |
-| Average | 0.737 |
-| Median | 0.733 |
+| Minimum | 0.756 |
+| Maximum | 0.865 |
+| Average | 0.795 |
+| Median | 0.782 |
 
 ### Baseline total
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 282.334 |
-| 2 | 280.631 |
-| 3 | 280.196 |
-| 4 | 280.937 |
-| 5 | 283.291 |
-| 6 | 284.029 |
-| 7 | 281.839 |
-| 8 | 280.699 |
-| 9 | 282.468 |
-| 10 | 283.207 |
+| 1 | 271.810 |
+| 2 | 272.566 |
+| 3 | 270.271 |
+| 4 | 275.418 |
+| 5 | 270.171 |
+| 6 | 272.052 |
+| 7 | 273.250 |
+| 8 | 269.288 |
+| 9 | 271.069 |
+| 10 | 270.805 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 280.196 |
-| Maximum | 284.029 |
-| Average | 281.963 |
-| Median | 282.087 |
+| Minimum | 269.288 |
+| Maximum | 275.418 |
+| Average | 271.670 |
+| Median | 271.440 |
 
 ### Heap total
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.911 |
-| 2 | 1.213 |
-| 3 | 0.963 |
-| 4 | 0.902 |
-| 5 | 0.910 |
-| 6 | 0.897 |
-| 7 | 1.183 |
-| 8 | 0.969 |
-| 9 | 0.895 |
-| 10 | 1.006 |
+| 1 | 0.913 |
+| 2 | 0.911 |
+| 3 | 0.916 |
+| 4 | 0.909 |
+| 5 | 0.933 |
+| 6 | 0.911 |
+| 7 | 0.931 |
+| 8 | 1.024 |
+| 9 | 0.949 |
+| 10 | 0.950 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.895 |
-| Maximum | 1.213 |
-| Average | 0.985 |
-| Median | 0.937 |
+| Minimum | 0.909 |
+| Maximum | 1.024 |
+| Average | 0.935 |
+| Median | 0.923 |
 
-At 6,000 requests the baseline enqueue median rose from 15.132 ms to 274.250 ms. That is consistent with repeated full-list sorting. Heap enqueue rose only from 0.124 ms to 0.168 ms. Heap dequeue also overtook baseline dequeue at this size.
+### Heap batch enqueue
+
+| Run | Time (ms) |
+| --- | --- |
+| 1 | 0.147 |
+| 2 | 0.151 |
+| 3 | 0.147 |
+| 4 | 0.144 |
+| 5 | 0.140 |
+| 6 | 0.141 |
+| 7 | 0.141 |
+| 8 | 0.141 |
+| 9 | 0.145 |
+| 10 | 0.147 |
+
+| Statistic | Time (ms) |
+| --- | --- |
+| Minimum | 0.140 |
+| Maximum | 0.151 |
+| Average | 0.144 |
+| Median | 0.145 |
+
+At 6,000 requests the baseline enqueue median rose from 14.388 ms to 271.199 ms. That is consistent with repeated full-list sorting. Heap enqueue rose only from 0.132 ms to 0.163 ms. Heap dequeue also overtook baseline dequeue at this size.
 
 ## Median comparison
 
 | Dataset | Metric | List.Sort queue | Binary min-heap |
 | --- | --- | --- | --- |
-| 1,500 requests | Enqueue median (ms) | 15.132 | 0.124 |
-| 1,500 requests | Dequeue median (ms) | 0.117 | 0.515 |
-| 1,500 requests | Total median (ms) | 15.213 | 0.795 |
-| 6,000 requests | Enqueue median (ms) | 274.250 | 0.168 |
-| 6,000 requests | Dequeue median (ms) | 1.564 | 0.733 |
-| 6,000 requests | Total median (ms) | 282.087 | 0.937 |
+| 1,500 requests | Enqueue median (ms) | 14.388 | 0.132 |
+| 1,500 requests | Dequeue median (ms) | 0.114 | 0.538 |
+| 1,500 requests | Total median (ms) | 14.899 | 0.813 |
+| 1,500 requests | Heap batch enqueue median (ms) | n/a | 0.085 |
+| 6,000 requests | Enqueue median (ms) | 271.199 | 0.163 |
+| 6,000 requests | Dequeue median (ms) | 1.511 | 0.782 |
+| 6,000 requests | Total median (ms) | 271.440 | 0.923 |
+| 6,000 requests | Heap batch enqueue median (ms) | n/a | 0.145 |
 
 The heap replaces repeated list sorting with logarithmic updates, keeps equal-priority arrival order, and makes concurrent scheduling safe. Those are the Activity 2 improvements, even though a small unsynchronized drain can still beat a locked heap drain.

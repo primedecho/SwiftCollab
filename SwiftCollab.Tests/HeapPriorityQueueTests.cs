@@ -53,6 +53,17 @@ public class HeapPriorityQueueTests
     }
 
     [Test]
+    public void EnqueueRange_EmptyBatch_LeavesQueueUnchanged()
+    {
+        var queue = new HeapPriorityQueue();
+        queue.EnqueueRange([]);
+
+        Assert.That(queue.Count, Is.EqualTo(0));
+        Assert.That(queue.IsEmpty, Is.True);
+        Assert.That(queue.SatisfiesHeapInvariants(), Is.True);
+    }
+
+    [Test]
     public void EnqueueRange_BuildsHeapAndPreservesEqualPriorityOrder()
     {
         var queue = new HeapPriorityQueue();
@@ -70,6 +81,34 @@ public class HeapPriorityQueueTests
         Assert.That(
             DrainEndpoints(queue),
             Is.EqualTo(new[] { "/api/health", "/api/audit", "/api/users", "/api/existing", "/api/reports" }));
+    }
+
+    [Test]
+    public void ConcurrentBatchEnqueue_KeepsEveryRequestAndHeapOrder()
+    {
+        var queue = new HeapPriorityQueue();
+
+        Parallel.For(0, 4, producer =>
+        {
+            var batch = Enumerable.Range(0, 100)
+                .Select(index => new ApiRequest($"/api/b{producer}/{index}", (index % 7) + 1))
+                .ToArray();
+            queue.EnqueueRange(batch);
+        });
+
+        Assert.That(queue.Count, Is.EqualTo(400));
+        Assert.That(queue.SatisfiesHeapInvariants(), Is.True);
+
+        var previous = int.MinValue;
+        var endpoints = new HashSet<string>();
+        while (queue.TryDequeue(out var request))
+        {
+            Assert.That(request!.Priority, Is.GreaterThanOrEqualTo(previous));
+            previous = request.Priority;
+            endpoints.Add(request.Endpoint);
+        }
+
+        Assert.That(endpoints, Has.Count.EqualTo(400));
     }
 
     [Test]

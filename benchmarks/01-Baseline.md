@@ -23,7 +23,7 @@ Algorithm descriptions, expected complexity, and known limitations are in [`docs
 | Cache state | Warm process after discarded warm-up runs |
 | Algorithm optimization | None |
 
-Each measured run rebuilt or copied the deterministic dataset as needed, executed the original baseline, and checked the result. Times below are wall-clock milliseconds in execution order.
+Each measured run rebuilt or copied the deterministic dataset as needed, executed the original baseline, and checked the result. Times below are wall-clock milliseconds in execution order. The median of 10 runs is the average of the two central ordered values.
 
 ## Datasets
 
@@ -42,145 +42,140 @@ Each measured run rebuilt or copied the deterministic dataset as needed, execute
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.389 |
-| 2 | 0.393 |
-| 3 | 0.496 |
-| 4 | 0.542 |
-| 5 | 0.402 |
-| 6 | 0.398 |
-| 7 | 0.369 |
-| 8 | 0.356 |
-| 9 | 0.356 |
-| 10 | 0.363 |
+| 1 | 0.440 |
+| 2 | 0.400 |
+| 3 | 0.369 |
+| 4 | 0.362 |
+| 5 | 0.358 |
+| 6 | 0.356 |
+| 7 | 0.358 |
+| 8 | 0.366 |
+| 9 | 0.394 |
+| 10 | 0.369 |
 
 | Statistic | Time (ms) |
 | --- | --- |
 | Minimum | 0.356 |
-| Maximum | 0.542 |
-| Average | 0.406 |
-| Median | 0.391 |
-
+| Maximum | 0.440 |
+| Average | 0.377 |
+| Median | 0.367 |
 ### Unbalanced BST, already-sorted input
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 6.817 |
-| 2 | 6.698 |
-| 3 | 6.684 |
-| 4 | 6.856 |
-| 5 | 7.099 |
-| 6 | 6.924 |
-| 7 | 8.050 |
-| 8 | 6.905 |
-| 9 | 7.427 |
-| 10 | 6.926 |
+| 1 | 20.211 |
+| 2 | 10.994 |
+| 3 | 6.770 |
+| 4 | 8.869 |
+| 5 | 6.560 |
+| 6 | 6.597 |
+| 7 | 6.662 |
+| 8 | 7.174 |
+| 9 | 6.890 |
+| 10 | 7.468 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 6.684 |
-| Maximum | 8.050 |
-| Average | 7.039 |
-| Median | 6.915 |
+| Minimum | 6.560 |
+| Maximum | 20.211 |
+| Average | 8.819 |
+| Median | 7.032 |
 
-The sorted-input tree is about 18 times slower than the shuffled-input tree on this machine, which matches the expected drop from roughly logarithmic height to linear height.
+The sorted-input tree remains far slower than the shuffled-input tree, which matches the drop from roughly logarithmic height to linear height.
 
 ### List-based priority queue
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 15.227 |
-| 2 | 16.477 |
-| 3 | 15.625 |
-| 4 | 15.296 |
-| 5 | 15.465 |
-| 6 | 15.457 |
-| 7 | 15.358 |
-| 8 | 15.908 |
-| 9 | 16.049 |
-| 10 | 15.444 |
+| 1 | 15.248 |
+| 2 | 16.185 |
+| 3 | 15.154 |
+| 4 | 15.351 |
+| 5 | 15.318 |
+| 6 | 15.131 |
+| 7 | 15.301 |
+| 8 | 15.316 |
+| 9 | 15.079 |
+| 10 | 15.220 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 15.227 |
-| Maximum | 16.477 |
-| Average | 15.631 |
-| Median | 15.461 |
-
+| Minimum | 15.079 |
+| Maximum | 16.185 |
+| Average | 15.330 |
+| Median | 15.275 |
 ### Bubble sort, reverse-sorted input
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 3.376 |
-| 2 | 3.200 |
-| 3 | 3.357 |
-| 4 | 3.181 |
-| 5 | 3.421 |
-| 6 | 3.186 |
-| 7 | 3.448 |
-| 8 | 3.196 |
-| 9 | 3.251 |
-| 10 | 3.370 |
+| 1 | 3.353 |
+| 2 | 3.191 |
+| 3 | 3.249 |
+| 4 | 3.372 |
+| 5 | 3.257 |
+| 6 | 3.237 |
+| 7 | 3.362 |
+| 8 | 3.374 |
+| 9 | 3.195 |
+| 10 | 3.405 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 3.181 |
-| Maximum | 3.448 |
+| Minimum | 3.191 |
+| Maximum | 3.405 |
 | Average | 3.299 |
-| Median | 3.304 |
-
+| Median | 3.305 |
 ### Bubble sort, shuffled input
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 2.536 |
-| 2 | 2.360 |
-| 3 | 2.363 |
-| 4 | 2.239 |
-| 5 | 2.324 |
-| 6 | 2.530 |
-| 7 | 2.248 |
-| 8 | 2.519 |
-| 9 | 2.332 |
-| 10 | 2.247 |
+| 1 | 2.246 |
+| 2 | 2.256 |
+| 3 | 2.581 |
+| 4 | 2.254 |
+| 5 | 2.434 |
+| 6 | 2.321 |
+| 7 | 2.239 |
+| 8 | 2.555 |
+| 9 | 2.253 |
+| 10 | 2.428 |
 
 | Statistic | Time (ms) |
 | --- | --- |
 | Minimum | 2.239 |
-| Maximum | 2.536 |
-| Average | 2.370 |
-| Median | 2.346 |
-
+| Maximum | 2.581 |
+| Average | 2.357 |
+| Median | 2.288 |
 ### Sequential TaskExecutor
 
 | Run | Time (ms) |
 | --- | --- |
 | 1 | 0.234 |
-| 2 | 0.245 |
-| 3 | 0.412 |
-| 4 | 0.242 |
-| 5 | 0.242 |
-| 6 | 0.267 |
-| 7 | 0.232 |
-| 8 | 0.233 |
+| 2 | 0.357 |
+| 3 | 0.236 |
+| 4 | 0.235 |
+| 5 | 0.234 |
+| 6 | 0.227 |
+| 7 | 0.235 |
+| 8 | 0.301 |
 | 9 | 0.234 |
-| 10 | 0.233 |
+| 10 | 0.232 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.232 |
-| Maximum | 0.412 |
-| Average | 0.257 |
-| Median | 0.238 |
-
+| Minimum | 0.227 |
+| Maximum | 0.357 |
+| Average | 0.253 |
+| Median | 0.234 |
 ## Summary
 
 | Baseline | Median (ms) |
 | --- | --- |
-| Unbalanced BST insert and search, shuffled 2,000 values | 0.391 |
-| Unbalanced BST insert and search, sorted 2,000 values | 6.915 |
-| List-based priority queue, 1,500 requests | 15.461 |
-| Bubble sort, 2,500 reverse-sorted values | 3.304 |
-| Bubble sort, 2,500 shuffled values | 2.346 |
-| Sequential TaskExecutor, 20,000 successful tasks | 0.238 |
+| Unbalanced BST insert and search, shuffled 2,000 values | 0.367 |
+| Unbalanced BST insert and search, sorted 2,000 values | 7.032 |
+| List-based priority queue, 1,500 requests | 15.275 |
+| Bubble sort, 2,500 reverse-sorted values | 3.305 |
+| Bubble sort, 2,500 shuffled values | 2.288 |
+| Sequential TaskExecutor, 20,000 successful tasks | 0.234 |
 
 Later optimized stages can repeat the same datasets, seed, warm-up count, and measured-run count, then compare medians against this table.

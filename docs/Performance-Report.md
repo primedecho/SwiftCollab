@@ -25,7 +25,7 @@ The per-activity notes remain in:
 
 ## Methodology
 
-All comparison commands were run in Release configuration after a Release build:
+The figures in this report were re-measured during final testing on 27 December 2026. All comparison commands were run in Release configuration after a Release build:
 
 ```powershell
 dotnet build SwiftCollab.sln -c Release
@@ -39,7 +39,7 @@ Common rules:
 
 - Datasets are deterministic. The same seed and size always produce the same integers, API requests, or task names.
 - Warm-up runs are discarded before measurement.
-- Each reported median is the middle value of 10 measured runs.
+- Each reported median is the average of the two central ordered values from 10 measured runs.
 - Binary-tree, priority-queue, and sorting comparisons give each implementation a fresh structure or a fresh copy of the same unsorted data.
 - Sorting time excludes dataset generation, array cloning, and the post-sort correctness check.
 - Task-execution time includes adding the task list and running `ExecuteAll`.
@@ -77,14 +77,14 @@ AVL search is iterative. Baseline search is recursive.
 
 | Dataset | Metric | Unbalanced BST | AVL tree |
 | --- | --- | --- | --- |
-| Shuffled | Insertion median (ms) | 0.190 | 0.597 |
-| Shuffled | Search median (ms) | 0.215 | 0.144 |
+| Shuffled | Insertion median (ms) | 0.202 | 0.559 |
+| Shuffled | Search median (ms) | 0.233 | 0.136 |
 | Shuffled | Height | 23 | 13 |
-| Sorted | Insertion median (ms) | 4.572 | 0.078 |
-| Sorted | Search median (ms) | 2.009 | 0.063 |
+| Sorted | Insertion median (ms) | 4.665 | 0.079 |
+| Sorted | Search median (ms) | 2.045 | 0.063 |
 | Sorted | Height | 2000 | 11 |
-| Reverse-sorted | Insertion median (ms) | 7.131 | 0.082 |
-| Reverse-sorted | Search median (ms) | 6.167 | 0.065 |
+| Reverse-sorted | Insertion median (ms) | 7.532 | 0.078 |
+| Reverse-sorted | Search median (ms) | 6.040 | 0.062 |
 | Reverse-sorted | Height | 2000 | 11 |
 
 The AVL tree did **not** win shuffled insertion. On that dataset the baseline tree already had height 23, and the AVL rotations plus height updates cost more than the original recursive inserts. AVL search was still faster on the shuffled tree because the height was lower and lookup is iterative.
@@ -147,18 +147,18 @@ The original structure is `ListBasedPriorityQueue`, which sorts the entire list 
 
 | Dataset | Metric | List.Sort queue | Binary min-heap |
 | --- | --- | --- | --- |
-| 1,500 requests | Enqueue median (ms) | 14.315 | 0.128 |
-| 1,500 requests | Dequeue median (ms) | 0.116 | 0.522 |
-| 1,500 requests | Total median (ms) | 14.464 | 0.833 |
-| 1,500 requests | Heap batch enqueue median (ms) | n/a | 0.083 |
-| 6,000 requests | Enqueue median (ms) | 265.924 | 0.165 |
-| 6,000 requests | Dequeue median (ms) | 1.525 | 0.744 |
-| 6,000 requests | Total median (ms) | 267.716 | 0.923 |
-| 6,000 requests | Heap batch enqueue median (ms) | n/a | 0.148 |
+| 1,500 requests | Enqueue median (ms) | 14.388 | 0.132 |
+| 1,500 requests | Dequeue median (ms) | 0.114 | 0.538 |
+| 1,500 requests | Total median (ms) | 14.899 | 0.813 |
+| 1,500 requests | Heap batch enqueue median (ms) | n/a | 0.085 |
+| 6,000 requests | Enqueue median (ms) | 271.199 | 0.163 |
+| 6,000 requests | Dequeue median (ms) | 1.511 | 0.782 |
+| 6,000 requests | Total median (ms) | 271.440 | 0.923 |
+| 6,000 requests | Heap batch enqueue median (ms) | n/a | 0.145 |
 
 Enqueue and total processing strongly favored the heap on both sizes. Dequeue did **not** improve at 1,500 requests: the unsynchronized baseline drain was faster than the locked heap drain. At 6,000 requests, heap dequeue overtook the baseline because `List.RemoveAt(0)` is linear per item.
 
-Batch enqueue was faster than sequential heap enqueue on both datasets: 0.083 ms versus 0.128 ms for 1,500 requests, and 0.148 ms versus 0.165 ms for 6,000 requests. That matches the O(n) heapify path versus n separate O(log n) inserts.
+Batch enqueue was faster than sequential heap enqueue on both datasets: 0.085 ms versus 0.132 ms for 1,500 requests, and 0.145 ms versus 0.163 ms for 6,000 requests. That matches the O(n) heapify path versus n separate O(log n) inserts.
 
 ### Thread-safety considerations
 
@@ -226,16 +226,16 @@ Parallel merge sort uses a threshold of 2,048 and a maximum degree of parallelis
 
 | Size | Bubble sort median (ms) | Sequential merge sort median (ms) | Parallel merge sort median (ms) |
 | --- | --- | --- | --- |
-| 500 shuffled | 0.133 | 0.046 | 0.047 |
-| 1,000 shuffled | 0.417 | 0.092 | 0.085 |
-| 2,500 shuffled | 2.268 | 0.217 | 0.141 |
-| 5,000 shuffled | 8.881 | 0.439 | 0.195 |
-| 10,000 shuffled | 36.675 | 0.511 | 0.217 |
-| 5,000 reverse-sorted | 13.149 | 0.058 | 0.044 |
-| 5,000 already sorted | 5.652 | 0.058 | 0.058 |
-| 5,000 duplicates and negatives | 8.809 | 0.239 | 0.143 |
+| 500 shuffled | 0.133 | 0.046 | 0.048 |
+| 1,000 shuffled | 0.411 | 0.091 | 0.089 |
+| 2,500 shuffled | 2.228 | 0.229 | 0.138 |
+| 5,000 shuffled | 8.498 | 0.240 | 0.145 |
+| 10,000 shuffled | 36.399 | 0.515 | 0.250 |
+| 5,000 reverse-sorted | 12.989 | 0.058 | 0.051 |
+| 5,000 already sorted | 5.527 | 0.058 | 0.039 |
+| 5,000 duplicates and negatives | 8.605 | 0.239 | 0.131 |
 
-Sequential merge sort beat bubble sort at every measured size. Parallel merge sort did **not** beat sequential merge sort at 500 values, where 0.047 ms was slightly slower than 0.046 ms. Both sizes below 2,048 stayed sequential, so the parallel wrapper added no useful work and could add a little overhead. On the already-sorted 5,000-value dataset, the two merge-sort medians were equal at 0.058 ms.
+Sequential merge sort beat bubble sort at every measured size. Parallel merge sort did **not** beat sequential merge sort at 500 values, where 0.048 ms was slightly slower than 0.046 ms. Both sizes below 2,048 stayed sequential, so the parallel wrapper added no useful work. At 1,000 values the medians were close: 0.089 ms for parallel merge sort and 0.091 ms for sequential merge sort. The 1,000-value sequential run also contained one 0.831 ms outlier; the median stayed 0.091 ms. On the already-sorted 5,000-value dataset, parallel merge sort was faster on this run: 0.039 ms versus 0.058 ms.
 
 From 2,500 shuffled values upward, parallel merge sort was faster than sequential merge sort on this machine. Bubble-sort time grew much faster as n increased, which matches the quadratic bound.
 
@@ -291,7 +291,7 @@ Successful dataset: 20,000 task names. Mixed dataset: `LoadWorkspace`, `Transien
 | Scenario | Implementation | Completed | Failed | Retries | Crashed | Median time (ms) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Successful tasks | Original | 20,000 | 0 | 0 | No | 0.243 |
-| Successful tasks | Corrected | 20,000 | 0 | 0 | No | 3.185 |
+| Successful tasks | Corrected | 20,000 | 0 | 0 | No | 3.504 |
 | Mixed failures | Original | 2 | 1 | 0 | Yes | 0.006 |
 | Mixed failures | Corrected | 3 | 4 | 4 | No | 0.018 |
 
@@ -308,7 +308,7 @@ Retry results on the mixed list:
 - `Transient-retry-limit` failed on the first attempt and all 3 retries. That contributed 3 retries.
 - `Fail-publish` and `Crash-notify` were not retried.
 
-The corrected executor was **slower** on the all-success workload: 3.185 ms versus 0.243 ms. The extra time is validation, per-task exception isolation, report construction, and structured logging. Reliability improved: the mixed run finished without crashing, later tasks still ran, and the report contained complete success, failure, and retry counts.
+The corrected executor was **slower** on the all-success workload: 3.504 ms versus 0.243 ms. The extra time is validation, per-task exception isolation, report construction, and structured logging. Reliability improved: the mixed run finished without crashing, later tasks still ran, and the report contained complete success, failure, and retry counts.
 
 ### Trade-off
 
@@ -362,7 +362,7 @@ catch (PermanentTaskException exception)
 | --- | --- | --- |
 | Binary tree | Sorted and reverse-sorted insertion, search, and height | Shuffled insertion was slower for the AVL tree |
 | Priority queue | Enqueue, total processing, and large-queue dequeue | 1,500-request dequeue was slower for the locked heap |
-| Sorting | Merge sort versus bubble sort at every measured size | Parallel merge sort was not faster at 500 values, and tied sequential merge sort on already-sorted 5,000 values |
+| Sorting | Merge sort versus bubble sort at every measured size | Parallel merge sort was not faster at 500 values; at 1,000 values both implementations stayed sequential and the medians were close |
 | Task execution | Mixed workload completed without crashing; later tasks still ran | All-success execution was slower for the resilient executor |
 
 The useful conclusion is not that every optimized path is faster on every measurement. The AVL tree, heap, merge sort, and resilient executor improve the cases that made the baselines unreliable or asymptotically expensive. They also introduce costs: extra node fields, O(n) merge buffers, lock overhead, thread scheduling, validation, and logging. Those costs appear in the measured results and should be kept when reading the tables.

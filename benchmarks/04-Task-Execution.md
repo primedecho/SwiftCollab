@@ -24,7 +24,7 @@ Debugging notes are in [`docs/05-Task-Execution-Debugging.md`](../docs/05-Task-E
 | Corrected logging | `NullLogger`, so console output is not part of the measured time |
 | Execution model | Sequential on the calling thread |
 
-Each run created a fresh executor, added the same task list, and executed the queue. The original executor accepted null names. The corrected executor rejected them before execution.
+Each run created a fresh executor, added the same task list, and executed the queue. The original executor accepted null names. The corrected executor rejected them before execution. The median of 10 runs is the average of the two central ordered values.
 
 ## Datasets
 
@@ -46,8 +46,8 @@ Mixed failures:
 
 | Scenario | Implementation | Completed | Failed | Retries | Crashed |
 | --- | --- | --- | --- | --- | --- |
-| Successful tasks | Original | 20,000 | 0 | 0 | No |
-| Successful tasks | Corrected | 20,000 | 0 | 0 | No |
+| Successful tasks | Original | 20000 | 0 | 0 | No |
+| Successful tasks | Corrected | 20000 | 0 | 0 | No |
 | Mixed failures | Original | 2 | 1 | 0 | Yes |
 | Mixed failures | Corrected | 3 | 4 | 4 | No |
 
@@ -59,45 +59,47 @@ The corrected mixed failed count includes the rejected null name plus `Fail-publ
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.278 |
-| 2 | 0.289 |
-| 3 | 0.249 |
-| 4 | 0.251 |
-| 5 | 0.234 |
-| 6 | 0.233 |
-| 7 | 0.241 |
-| 8 | 0.259 |
-| 9 | 0.281 |
-| 10 | 0.236 |
+| 1 | 0.295 |
+| 2 | 0.280 |
+| 3 | 0.258 |
+| 4 | 0.259 |
+| 5 | 0.245 |
+| 6 | 0.236 |
+| 7 | 0.233 |
+| 8 | 0.232 |
+| 9 | 0.241 |
+| 10 | 0.239 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.233 |
-| Maximum | 0.289 |
-| Average | 0.255 |
-| Median | 0.250 |
+| Minimum | 0.232 |
+| Maximum | 0.295 |
+| Average | 0.252 |
+| Median | 0.243 |
+
+The original executor completed all 20,000 successful tasks.
 
 ### Resilient TaskExecutor
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 3.251 |
-| 2 | 3.546 |
-| 3 | 3.397 |
-| 4 | 3.207 |
-| 5 | 3.166 |
-| 6 | 3.246 |
-| 7 | 3.462 |
-| 8 | 3.373 |
-| 9 | 3.155 |
-| 10 | 3.385 |
+| 1 | 3.440 |
+| 2 | 3.629 |
+| 3 | 3.531 |
+| 4 | 3.454 |
+| 5 | 3.640 |
+| 6 | 3.569 |
+| 7 | 3.456 |
+| 8 | 3.569 |
+| 9 | 3.439 |
+| 10 | 3.477 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 3.155 |
-| Maximum | 3.546 |
-| Average | 3.319 |
-| Median | 3.312 |
+| Minimum | 3.439 |
+| Maximum | 3.640 |
+| Average | 3.520 |
+| Median | 3.504 |
 
 Both executors completed all 20,000 successful tasks. The corrected executor was slower because it validates every name, isolates each call, records a report, and writes structured log events.
 
@@ -107,23 +109,23 @@ Both executors completed all 20,000 successful tasks. The corrected executor was
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.010 |
-| 2 | 0.013 |
-| 3 | 0.007 |
-| 4 | 0.008 |
-| 5 | 0.005 |
-| 6 | 0.005 |
-| 7 | 0.004 |
-| 8 | 0.004 |
-| 9 | 0.022 |
-| 10 | 0.011 |
+| 1 | 0.008 |
+| 2 | 0.006 |
+| 3 | 0.006 |
+| 4 | 0.004 |
+| 5 | 0.012 |
+| 6 | 0.009 |
+| 7 | 0.006 |
+| 8 | 0.005 |
+| 9 | 0.005 |
+| 10 | 0.005 |
 
 | Statistic | Time (ms) |
 | --- | --- |
 | Minimum | 0.004 |
-| Maximum | 0.022 |
-| Average | 0.009 |
-| Median | 0.008 |
+| Maximum | 0.012 |
+| Average | 0.007 |
+| Median | 0.006 |
 
 The original run is short because execution stopped at `Fail-publish`. The remaining tasks were left in the queue.
 
@@ -131,22 +133,22 @@ The original run is short because execution stopped at `Fail-publish`. The remai
 
 | Run | Time (ms) |
 | --- | --- |
-| 1 | 0.026 |
-| 2 | 0.029 |
-| 3 | 0.022 |
-| 4 | 0.020 |
-| 5 | 0.016 |
-| 6 | 0.015 |
-| 7 | 0.022 |
-| 8 | 0.015 |
+| 1 | 0.019 |
+| 2 | 0.022 |
+| 3 | 0.019 |
+| 4 | 0.018 |
+| 5 | 0.022 |
+| 6 | 0.017 |
+| 7 | 0.016 |
+| 8 | 0.016 |
 | 9 | 0.016 |
-| 10 | 0.015 |
+| 10 | 0.024 |
 
 | Statistic | Time (ms) |
 | --- | --- |
-| Minimum | 0.015 |
-| Maximum | 0.029 |
-| Average | 0.020 |
+| Minimum | 0.016 |
+| Maximum | 0.024 |
+| Average | 0.019 |
 | Median | 0.018 |
 
 The corrected mixed run took longer because it continued after each failure and retried the transient tasks. It finished the whole list without crashing.
@@ -155,7 +157,7 @@ The corrected mixed run took longer because it continued after each failure and 
 
 | Scenario | Original median (ms) | Corrected median (ms) | Original completed | Corrected completed |
 | --- | --- | --- | --- | --- |
-| 20,000 successful tasks | 0.250 | 3.312 | 20,000 | 20,000 |
-| Mixed failures | 0.008 | 0.018 | 2 | 3 |
+| 20,000 successful tasks | 0.243 | 3.504 | 20,000 | 20,000 |
+| Mixed failures | 0.006 | 0.018 | 2 | 3 |
 
 The original executor is cheaper when every task succeeds, but it cannot survive the mixed workload. The corrected executor trades some per-task overhead for validation, bounded retries, continued execution, and complete success and failure counts.

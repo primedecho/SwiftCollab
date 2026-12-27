@@ -19,6 +19,8 @@ Measured results: [`benchmarks/01-Baseline.md`](benchmarks/01-Baseline.md), [`be
 
 Consolidated performance report: [`docs/Performance-Report.md`](docs/Performance-Report.md)
 
+Final testing record: [`docs/Final-Testing.md`](docs/Final-Testing.md)
+
 ## Application architecture
 
 ```text
@@ -37,7 +39,8 @@ SwiftCollab/
 │   ├── 03-Task-Scheduling.md
 │   ├── 04-Sorting-Optimization.md
 │   ├── 05-Task-Execution-Debugging.md
-│   └── Performance-Report.md
+│   ├── Performance-Report.md
+│   └── Final-Testing.md
 ├── benchmarks/
 │   ├── 01-Baseline.md
 │   ├── 01-Binary-Tree.md
@@ -145,4 +148,4 @@ dotnet run --project SwiftCollab.App -c Release --no-build -- --compare-task-exe
 dotnet test SwiftCollab.sln
 ```
 
-The NUnit suite verifies the original baselines, the AVL tree, the heap priority queue, the merge-sort implementations, the resilient task executor, deterministic datasets, reduced benchmark runs, and every interactive menu option.
+The NUnit suite verifies the original baselines, the AVL tree, the heap priority queue, the merge-sort implementations, the resilient task executor, deterministic datasets, reduced benchmark runs, and every interactive menu option. [`docs/Final-Testing.md`](docs/Final-Testing.md) records the final correctness review, Release measurements, and known limitations.

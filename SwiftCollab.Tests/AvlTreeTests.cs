@@ -76,6 +76,19 @@ public class AvlTreeTests
     }
 
     [Test]
+    public void NegativeAndZeroValues_StayOrderedAndBalanced()
+    {
+        var tree = InsertAll(0, -5, 7, -5, 3, 0, -12, 4, 7, 1);
+
+        Assert.That(tree.Count, Is.EqualTo(7));
+        Assert.That(tree.InOrderTraversal(), Is.EqualTo(new[] { -12, -5, 0, 1, 3, 4, 7 }));
+        Assert.That(tree.Search(-12), Is.True);
+        Assert.That(tree.Search(0), Is.True);
+        Assert.That(tree.Search(-1), Is.False);
+        Assert.That(tree.SatisfiesAvlInvariants(), Is.True);
+    }
+
+    [Test]
     public void DuplicateValues_AreIgnored_AndDoNotChangeShape()
     {
         var tree = InsertAll(10, 5, 15);
